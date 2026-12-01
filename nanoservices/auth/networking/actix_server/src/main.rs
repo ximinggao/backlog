@@ -1,7 +1,6 @@
 use actix_web::{App, HttpServer};
 
-mod api;
-mod extract_auth;
+use auth_actix_server::api;
 
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
