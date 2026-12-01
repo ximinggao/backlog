@@ -5,5 +5,12 @@ members = [
     "nanoservices/to_do/dal",
     "nanoservices/to_do/networking/actix_server",
     "glue",
-    "ingress", "frontend/rust-interface", "kernel", "wasm-lib", "wasm-client",
+    "ingress",
+    "frontend/rust-interface",
+    "kernel",
+    "wasm-lib",
+    "wasm-client",
+    "nanoservices/auth/dal",
+    "nanoservices/auth/core",
+    "nanoservices/auth/networking/actix_server",
 ]

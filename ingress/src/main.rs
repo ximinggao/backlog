@@ -4,11 +4,14 @@ use actix_cors::Cors;
 use actix_web::{App, HttpRequest, HttpResponse, HttpServer, Responder, web};
 use rust_embed::RustEmbed;
 use to_do_dal::migrations::run_migrations as run_to_do_migrations;
+use auth_dal::migrations::run_migrations as run_auth_migrations;
 use to_do_server::api::views_factory as to_do_views_factory;
+use auth_server::api::views_factory as auth_views_factory;
 
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     run_to_do_migrations().await;
+    run_auth_migrations().await;
 
     println!("Starting server on http://0.0.0.0:8001");
 
@@ -19,6 +22,7 @@ async fn main() -> std::io::Result<()> {
             .allow_any_header();
         App::new()
             .configure(to_do_views_factory)
+            .configure(auth_views_factory)
             .wrap(cors)
             .default_service(web::route().to(catch_all))
     })
