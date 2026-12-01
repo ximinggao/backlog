@@ -4,3 +4,4 @@ output.txt
 node_modules/
 *.wasm
 *.wat
+.vscode/

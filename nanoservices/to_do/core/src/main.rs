@@ -6,8 +6,6 @@ use to_do_dal::to_do_items::{
 };
 
 mod api;
-mod enums;
-mod structs;
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]

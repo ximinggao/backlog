@@ -8,7 +8,7 @@ pub mod update;
 
 pub fn basic_actions_factory(app: &mut ServiceConfig) {
     app.service(
-        scope("/api/v1")
+        scope("/api/v1/to-dos")
             .route("get/all", get().to(get::get_all::<SqlxPostgresDescriptor>))
             // .route("get/{name}", get().to(get::get_by_name))
             .route(

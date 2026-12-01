@@ -3,8 +3,8 @@ use std::{env, sync::LazyLock};
 use sqlx::{PgPool, postgres::PgPoolOptions};
 
 pub static SQLX_POSTGRES_POOL: LazyLock<PgPool> = LazyLock::new(|| {
-    let connection_string = env::var("TO_DO_DB_URL").unwrap();
-    let max_connections = match env::var("TO_DO_MAX_CONNECTIONS") {
+    let connection_string = env::var("AUTH_DB_URL").unwrap();
+    let max_connections = match env::var("AUTH_MAX_CONNECTIONS") {
         Ok(val) => val,
         Err(_) => "5".to_string(),
     }
