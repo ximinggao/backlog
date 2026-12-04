@@ -4,6 +4,7 @@ import getAll from './api/get';
 import { CreateToDoItemForm } from './components/CreateToDoItemForm';
 import { ToDoItem } from './components/ToDoItem';
 import { ToDoItems, isToDoItems } from './interfaces/toDoItems';
+import { LoginForm } from './components/LoginForm';
 import './App.css';
 import init, { rust_generate_button_text } from '../rust-interface/pkg/rust_interface.js';
 
@@ -12,22 +13,30 @@ const App = () => {
     const [error, setError] = useState<string | null>(null);
     const [wasmReady, setWasmReady] = useState<boolean>(false);
     const [RustGenerateButtonText, setRustGenerateButtonText] = useState<(input: string) => string>(null);
+    const [loggedIn, setLoggedIn] = useState<boolean>(localStorage.getItem('token') !== null);
+
+    function setToken(token: string) {
+        localStorage.setItem('token', token);
+        setLoggedIn(true);
+    }
 
     React.useEffect(() => {
         const fetchData = async () => {
-            const response = await getAll();
-            if (response.error) {
-                setError(response.error);
-            } else if (isToDoItems(response.data)) {
-                setData(response.data);
-            } else {
-                setError('Unexpected response payload');
+            if (wasmReady && loggedIn) {
+                const response = await getAll();
+                if (response.error) {
+                    setError(response.error);
+                } else if (isToDoItems(response.data)) {
+                    setData(response.data);
+                } else {
+                    setError('Unexpected response payload');
+                }
             }
         };
-        if (wasmReady) {
+        if (wasmReady && loggedIn) {
             void fetchData();
         }
-    }, [wasmReady]);
+    }, [wasmReady, loggedIn]);
 
     React.useEffect(() => {
         init().then(() => {
@@ -45,6 +54,10 @@ const App = () => {
         } else {
             setError('Unknown error');
         }
+    }
+
+    if (localStorage.getItem('token') === null) {
+        return <LoginForm setToken={setToken} />;
     }
 
     let content;

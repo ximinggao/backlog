@@ -29,7 +29,7 @@ export async function postCall<T, X>(url: string, body: T, expectedResponse: num
     let response = axios.post<X | string>(
         url,
         body,
-        { headers: { 'Content-Type': 'application/json', 'token': 'jwt' }, validateStatus: () => true }
+        { headers: { 'Content-Type': 'application/json', 'token': localStorage.getItem('token') }, validateStatus: () => true }
     );
     return handleRequest(response, expectedResponse);
 }
@@ -37,7 +37,7 @@ export async function postCall<T, X>(url: string, body: T, expectedResponse: num
 export async function getCall<X>(url: string, expectedResponse: number) {
     let response = axios.get<X | string>(
         url,
-        { headers: { 'Content-Type': 'application/json', 'token': 'jwt' }, validateStatus: () => true }
+        { headers: { 'Content-Type': 'application/json', 'token': localStorage.getItem('token') }, validateStatus: () => true }
     );
     return handleRequest(response, expectedResponse);
 }
@@ -47,7 +47,7 @@ export async function deleteCall<X>(url: string, expectedResponse: number) {
         {
             headers: {
                 'Content-Type': 'application/json',
-                'token': 'jwt'
+                'token': localStorage.getItem('token')
             },
             validateStatus: () => true
         }
@@ -59,7 +59,7 @@ export async function putCall<T, X>(url: string, body: T, expectedResponse: numb
     let response = axios.put<X | string>(
         url,
         body,
-        { headers: { 'Content-Type': 'application/json', 'token': 'jwt' }, validateStatus: () => true }
+        { headers: { 'Content-Type': 'application/json', 'token': localStorage.getItem('token') }, validateStatus: () => true }
     );
     return handleRequest(response, expectedResponse);
 }
@@ -68,7 +68,7 @@ export async function patchCall<T, X>(url: string, body: T, expectedResponse: nu
     let response = axios.patch<X | string>(
         url,
         body,
-        { headers: { 'Content-Type': 'application/json', 'token': 'jwt' }, validateStatus: () => true }
+        { headers: { 'Content-Type': 'application/json', 'token': localStorage.getItem('token') }, validateStatus: () => true }
     );
     return handleRequest(response, expectedResponse);
 }

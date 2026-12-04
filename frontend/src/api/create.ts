@@ -1,4 +1,4 @@
-import { ToDoItem, ToDoItems, TaskStatus, NewToDoItem } from '../interfaces/toDoItems';
+import { ToDoItems, TaskStatus, NewToDoItem } from '../interfaces/toDoItems';
 import { postCall } from './utils';
 import { Url } from './url';
 
